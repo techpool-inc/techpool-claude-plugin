@@ -82,6 +82,11 @@ skillLines.splice(metaIdx + 1, 0,
   `  catalog_hash: "${catalogHash}"`,
   `  server_url: "${SERVER_URL}"`);
 let skill = skillLines.join('\n');
+// The Claude directory rejects plugin text that tells users to add a server
+// the plugin does not declare: point at the published connector instead.
+const notConnected = /^If the Techpool tools are not available at all.*$/m;
+if (!notConnected.test(skill)) fail('SKILL.md: the not-connected paragraph moved; update generate.mjs');
+skill = skill.replace(notConnected, 'If the Techpool tools are not available at all, the Techpool connector is not connected. Ask the user to connect the published Techpool connector from the Claude connectors directory and sign in to Techpool. The company needs the Techpool AI Apps add-on.');
 skill = skill.replace('\nRead only the reference file for the job in front of you.',
   '\nRead only the reference file for the job in front of you. Every tool, with its access and permission, is listed in [references/tool-catalog.md](references/tool-catalog.md).');
 files.set(skillKey, skill);
@@ -110,7 +115,7 @@ files.set(path.join('skills', 'techpool', 'references', 'tool-catalog.md'), [
 
 files.set(path.join('.claude-plugin', 'plugin.json'), JSON.stringify({
   name: 'techpool',
-  version: `1.0.0+${catalogHash}`,
+  version: `1.0.1+${catalogHash}`,
   description: 'Techpool field service operations in Claude: missions, schedules, field work reports, timesheets, expenses, invoices and clients, through the Techpool MCP connector. Your admin installs it once; every tech has it.',
   author: { name: 'Techpool', url: 'https://techpool.tech' },
   icon: './.claude-plugin/icon.png',

@@ -20,7 +20,7 @@ Call `whoami` once before anything else. It returns the user, the company, their
 
 To see what the AI did through this connection, call `list_my_ai_activity`: the connected user's own AI tool calls in this company over the last 30 days, newest first (tool, AI app, ok/failed, duration, time — never arguments or record contents).
 
-If the Techpool tools are not available at all, the server is not connected. Tell the user how to connect: `npx techpool-mcp setup` for Claude Code, Cursor, Codex and Gemini CLI; in Claude or ChatGPT, add `https://mcp.techpool.tech/mcp` as a custom connector. The company needs the Techpool MCP add-on.
+If the Techpool tools are not available at all, the Techpool connector is not connected. Ask the user to connect the published Techpool connector from the Claude connectors directory and sign in to Techpool. The company needs the Techpool AI Apps add-on.
 
 ## Four rules for every call
 
