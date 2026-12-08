@@ -115,9 +115,9 @@ files.set(path.join('skills', 'techpool', 'references', 'tool-catalog.md'), [
 
 files.set(path.join('.claude-plugin', 'plugin.json'), JSON.stringify({
   name: 'techpool',
-  version: `1.0.1+${catalogHash}`,
+  version: `1.0.2+${catalogHash}`,
   description: 'Techpool field service operations in Claude: missions, schedules, field work reports, timesheets, expenses, invoices and clients, through the Techpool MCP connector. Your admin installs it once; every tech has it.',
-  author: { name: 'Techpool', url: 'https://techpool.tech' },
+  author: { name: 'Guten Group', url: 'https://techpool.tech' },
   icon: './.claude-plugin/icon.png',
   privacyPolicyUrl: 'https://www.techpool.tech/privacy',
   homepage: 'https://www.techpool.tech/ai-apps',

@@ -1,6 +1,6 @@
 {
   "name": "techpool",
-  "owner": { "name": "Techpool", "url": "https://techpool.tech" },
+  "owner": { "name": "Guten Group", "url": "https://techpool.tech" },
   "metadata": {
     "description": "Techpool's Claude plugin: the Techpool MCP connector plus a skill for field service work."
   },
